@@ -5,6 +5,8 @@ npm package's changes are in the root `CHANGELOG.md`; the two are versioned apar
 
 ## Unreleased
 
+## 0.1.0
+
 - The first version: Agent Plugins Extended at the pinned revision (`spec/SOURCE.json`) for Rust
   hosts. It loads and validates plugins and core Agent Plugins packages (manifests, skills,
   commands, agents, hooks, MCP and LSP servers, monitors, output styles, themes, workflows),
