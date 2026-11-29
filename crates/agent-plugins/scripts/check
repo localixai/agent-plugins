@@ -1,0 +1,35 @@
+#!/bin/sh
+# The Rust crate's checks from one entry point (docs/RUST.md): formatting, the file budget (S1,
+# RS5), the lints of the build a host takes and of the `conformance` build, the unit tests, the
+# differential tests (built with `conformance`: they replay the vectors the package's tests record,
+# recorded first since they are a cache and not committed, and the JavaScript oracles' cases
+# through the functions by name), the documentation with its
+# warnings denied, every port current with its TypeScript source (RS9, E7), and what a package
+# would carry.
+#
+#   crates/agent-plugins/scripts/check     every check, in order; stops at the first failure
+#
+# Recording runs the package's whole test suite (minutes). AGENT_PLUGINS_KEEP_VECTORS=1 replays the
+# vectors already in crates/agent-plugins/tests/vectors/ instead, for a run right after a recording.
+set -eu
+cd "$(dirname "$0")/../../.."
+step() { printf '\n== %s\n' "$*"; "$@"; }
+step cargo fmt --check
+step bun scripts/check-file-size.ts
+step cargo clippy --locked --workspace --all-targets -- -D warnings
+step cargo clippy --locked --workspace --all-targets --features agent-plugins/conformance -- -D warnings
+step cargo test --locked -p agent-plugins --lib --examples
+if [ "${AGENT_PLUGINS_KEEP_VECTORS:-}" != 1 ]; then
+    step bun scripts/rust/record.ts
+fi
+step cargo test --locked -p agent-plugins --features conformance --test differential
+RUSTDOCFLAGS='-D warnings' step cargo doc --locked --no-deps --package agent-plugins
+step bun scripts/rust/ports.ts --check
+printf '\n== cargo package --list\n'
+listed=$(cargo package --list --locked --allow-dirty --package agent-plugins)
+stray=$(printf '%s\n' "$listed" | grep -Ev '^(src/|(README|CHANGELOG)\.md$|Cargo\.(toml|toml\.orig|lock)$|\.cargo_vcs_info\.json$)' || true)
+if [ -n "$stray" ]; then
+    printf 'the package would carry:\n%s\n' "$stray"
+    exit 1
+fi
+printf '\nall checks passed\n'
