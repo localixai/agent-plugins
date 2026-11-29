@@ -181,6 +181,10 @@ A tag `v<version>` publishes that version to npm
 ([release workflow](.github/workflows/release.yml)). How to work on it, and what a change has to
 keep: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
 
+## Support
+
+agent-plugins is free and made by a small lab without investors. If it saves you time, you can [buy us a coffee](https://buymeacoffee.com/localix).
+
 ## Licence
 
 MIT ([LICENSE](LICENSE)). Part of Localix Lab, [github.com/localixai](https://github.com/localixai).
