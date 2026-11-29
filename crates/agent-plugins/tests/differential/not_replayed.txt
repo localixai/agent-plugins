@@ -1,0 +1,33 @@
+# Every recorded export the differential replay does not call, one per line with the reason:
+# `<module>#<fn> — <why>`, or `<folder>/** — <why>` for a folder of src/ the crate does not port.
+# Kept exact by tests/differential/coverage.rs: a recorded export neither replayed nor listed
+# fails it, and so does a line that names something replayed now or no longer recorded.
+
+# folders the crate does not port
+mods/** — not ported: the mods runtime (a mod's UI elements, panes, keys and sites), which a Rust host does not run through the crate
+testing/** — not ported: the package's kit for testing a host or a mod in JavaScript (fake ports, matchers, fixture rows)
+
+# format, foundation, protocol, rules, hooks, convert, updates
+format/frontmatter#frontmatterDocument — returns the yaml Document and its line index (class instances), no plain data: only its undefined results are recorded
+format/js-parse#parseModule — not ported: it wraps acorn, a JavaScript parser the crate does not carry
+format/mcp-sources#classifyMcpSource — returns a source with a load method (no plain data): only its undefined results are recorded
+format/validate/zod-findings#zodFindings — takes a zod safeParse result: a failure holds a ZodError instance, which the recorder cannot write, so only successes are recorded
+foundation/freeze#deepFreeze — not ported: a value the crate holds is owned or behind an Arc, nothing to freeze
+foundation/freeze#frozenCopy — not ported: a value the crate holds is owned or behind an Arc, nothing to freeze
+hooks/output/background#settleDeliveries — each delivery it takes is a promise of the runner (a native future), which JSON cannot carry
+hooks/output/merge-rules#eventSet — not ported: the crate's event sets are constant tables, built by no function
+rules/bash/scanner#readList — mutates the Scan it is given and returns nothing: the vectors hold no effect to compare (its effects are replayed through scanCommand and splitCommand)
+rules/bash/scanner#skipUnit — mutates the Scan it is given and returns nothing: the vectors hold no effect to compare (its effects are replayed through scanCommand and splitCommand)
+rules/decide/classifier#settleClassification — its request holds the host's reviewer, a native `Classifier`, and its lifetime-bound call
+
+# settings, loading, marketplace, cli, agents, skills, host
+agents/model-choice#checkAgainstAllowlist — its input holds the host's model allowlist, a native `ModelAllowlist`
+host/core-view#coreOf — answers by the object's identity (a `WeakMap` of the views it made), which JSON cannot carry; the crate keeps the package on its copy (`GivenPlugin.core`)
+host/session-core#monitorLedgerFor — takes the parent session's native core and answers its shared live ledger (`Arc<Mutex<MonitorLedger>>`)
+host/session-host-skills#hostEntriesOf — each skill's body may be the host's reader, a native `BodyReader`
+skills/execution#resolveTurnOverrides — the session it takes holds the host's model availability, a native `ModelAvailability`
+skills/lifecycle#reattachAfterCompaction — its options hold the host's token counter, a native `TokenCounter`
+skills/mention#readSkillMentions — its options hold `stackable`, a closure of the host
+skills/scan/resolve#resolveFolderSkills — each scanned entry holds its body reader, a native `BodyReader`
+skills/scan/scan-types#merge — each scan outcome's entries hold their body reader, a native `BodyReader`
+# end settings, loading, marketplace, cli, agents, skills, host
