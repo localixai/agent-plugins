@@ -1,0 +1,47 @@
+//! The host side of a session (`src/host/` in the npm package): only the modules already in the
+//! core are declared.
+
+pub mod background_queue;
+pub mod catalog;
+pub mod core_servers;
+pub mod core_skills;
+pub mod core_view;
+pub mod facts;
+pub mod permission_rules;
+pub mod permission_session;
+pub mod plugin_dependencies;
+pub mod plugin_set;
+pub mod saved_approval;
+pub mod sdk_hooks;
+pub mod sdk_output;
+pub mod session_agents;
+pub mod session_bare_repository;
+pub mod session_components;
+pub mod session_content;
+pub mod session_core;
+pub mod session_core_dispatch;
+pub mod session_core_hooks;
+pub mod session_directories;
+pub mod session_engine;
+pub mod session_folder_resolution;
+pub mod session_folders;
+pub mod session_hook_scope;
+pub mod session_hooks;
+pub mod session_host_skills;
+pub mod session_mentions;
+pub mod session_monitors;
+pub mod session_permission_updates;
+pub mod session_registry;
+pub mod session_skill_catalog;
+pub mod session_skill_entries;
+pub mod session_skill_expand;
+pub mod session_skill_hooks;
+pub mod session_skill_permission;
+pub mod session_skill_preload;
+pub mod session_skill_readers;
+pub mod session_skills;
+pub mod session_start_repeats;
+pub mod session_tool_check;
+pub mod session_workflows;
+pub mod state;
+pub mod turn;

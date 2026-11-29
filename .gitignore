@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 coverage/
 # Test and comparison reports: produced locally, never committed.
@@ -10,3 +10,11 @@ coverage/
 
 # Mutation testing sandboxes (bun run mutation).
 .stryker-tmp*/
+
+# The Rust crate's build output (Cargo.toml).
+/target/
+
+# The crate's recorded vectors are a cache of the package's tests (docs/RUST.md): recorded by
+# `bun scripts/rust/record.ts` before a replay, never committed. The JavaScript oracles are.
+/crates/agent-plugins/tests/vectors/*
+!/crates/agent-plugins/tests/vectors/js/
