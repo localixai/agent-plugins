@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "Linux", "X64"]') }}
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-24.04' || fromJSON('["self-hosted", "docker"]') }}
     timeout-minutes: 20
     permissions:
       contents: read
