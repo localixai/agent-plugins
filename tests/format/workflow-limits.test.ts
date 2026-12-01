@@ -34,10 +34,20 @@ describe('workflow script limits', () => {
   });
 
   test('#12: the line of every finding in a long script is found in one pass', () => {
+    // Linear, not quadratic: five times the lines may take about five times as long, never
+    // twenty-five. A ratio holds on a loaded runner and under the vector recording, a fixed
+    // limit in milliseconds did not.
+    const time = (lines: number): number => {
+      const started = performance.now();
+      inspectWorkflowScript(META + 'const t = Date.now()\n'.repeat(lines));
+      return performance.now() - started;
+    };
+    time(1_000);
+    const small = time(5_000);
     const body = 'const t = Date.now()\n'.repeat(25_000);
     const started = performance.now();
     const report = inspectWorkflowScript(META + body);
-    expect(performance.now() - started).toBeLessThan(2000);
+    expect(performance.now() - started).toBeLessThan(small * 15 + 250);
     expect(report.issues.at(-1)?.path).toBe('script:25001');
   });
 
