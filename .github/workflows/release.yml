@@ -40,5 +40,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          # shellcheck disable=SC2016
+          # npm expands ${NODE_AUTH_TOKEN} from the file, the shell must not
           echo '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/npmrc"
           npm publish --provenance --access public --userconfig "$RUNNER_TEMP/npmrc"
