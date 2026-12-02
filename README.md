@@ -1,13 +1,25 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="72" height="72" alt="agent-plugins">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo.svg">
+    <img src="docs/assets/logo-light.svg" width="72" height="72" alt="agent-plugins">
+  </picture>
 </p>
 
 <h1 align="center">agent-plugins</h1>
 
 <p align="center">
-  <strong>Claude Code plugin support for any agent</strong><br>
+  <strong>Claude Code plugin support for any agent</strong>
+</p>
+
+<p align="center">
   A Localix Lab library: skills, commands, agents, hooks, MCP, mods and marketplaces, run through
   ports your host implements
+</p>
+
+<p align="center">
+  <a href="https://github.com/localixai/agent-plugins/actions/workflows/ci.yml"><img src="https://github.com/localixai/agent-plugins/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT License"></a>
+  <a href="https://buymeacoffee.com/localix"><img src="https://img.shields.io/badge/Buy%20us%20a%20coffee-black?logo=buymeacoffee&logoColor=white" alt="Buy us a coffee"></a>
 </p>
 
 <p align="center">
@@ -15,7 +27,8 @@
   <a href="docs/API.md">API</a> ·
   <a href="docs/COMPATIBILITY.md">Compatibility</a> ·
   <a href="docs/SECURITY.md">Security</a> ·
-  <a href="examples/ai-sdk-agent/README.md">Example agent</a>
+  <a href="examples/ai-sdk-agent/README.md">Example agent</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 `@localix-ai/agent-plugins` reads Claude Code plugins and runs what they hold inside your own
@@ -178,14 +191,18 @@ bun run build       # dist, as published
 ```
 
 A tag `v<version>` publishes that version to npm
-([release workflow](.github/workflows/release.yml)). How to work on it, and what a change has to
-keep: [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+([release workflow](.github/workflows/release.yml)).
 
 ## Support
 
 agent-plugins is free and made by a small lab without investors. If it saves you time, you can [buy us a coffee](https://buymeacoffee.com/localix).
 
-## Licence
+## Contributing
+
+How to work on it, and what a change has to keep: [CONTRIBUTING.md](CONTRIBUTING.md) and
+[AGENTS.md](AGENTS.md).
+
+## License
 
 MIT ([LICENSE](LICENSE)). Part of Localix Lab, [github.com/localixai](https://github.com/localixai).
 
